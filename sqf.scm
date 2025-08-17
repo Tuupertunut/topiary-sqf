@@ -7,6 +7,19 @@
 
 "}" @prepend_indent_end
 
+; We would like macros to have no indent but this also forces a blank line before them, so keep it
+; disabled. Topiary bug #1062
+;(macro) @single_line_no_indent
+
+; (code) must be separately listed as a blank line may be at the beginning of the file between a
+; comment/macro and the (code) node.
+[
+    (code)
+    (statement)
+    (comment)
+    (macro)
+] @allow_blank_line_before
+
 ; todo: allow block comment inline
 ; todo: macro must start with newline
 [
