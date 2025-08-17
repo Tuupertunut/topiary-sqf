@@ -1,6 +1,7 @@
-(macro) @leaf
-
-; todo: allow empty lines
+[
+    (macro)
+    (macro_call)
+] @leaf
 
 "{" @append_indent_start
 
