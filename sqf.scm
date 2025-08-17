@@ -21,7 +21,6 @@
 ] @allow_blank_line_before
 
 ; todo: allow block comment inline
-; todo: macro must start with newline
 [
     (comment)
     (macro)
@@ -34,6 +33,8 @@
 ; todo: inline statements in blocks
 ; todo: empty blocks
 "{" @append_hardline
+
+(macro) @prepend_hardline
 
 (assignment_modifier) @append_space
 
