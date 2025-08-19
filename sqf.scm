@@ -20,21 +20,40 @@
     (macro)
 ] @allow_blank_line_before
 
+(macro) @prepend_hardline @append_hardline
+
 ; todo: allow block comment inline
-[
-    (comment)
-    (macro)
-] @append_hardline
-
-; todo: inline single statement
 ; todo: inline comment after semicolon
-";" @append_hardline
+(comment) @append_hardline
 
-; todo: inline statements in blocks
-; todo: empty blocks
-"{" @append_hardline
+(source_file
+    (code
+        (statement) @prepend_hardline
+    )
+)
 
-(macro) @prepend_hardline
+; todo: maybe allow comment after opening brace
+(code_block
+    "{" @append_hardline
+    (code
+        (statement) @prepend_hardline
+        (statement) @prepend_hardline
+    )
+    "}" @prepend_hardline
+)
+
+(code_block
+    "{" @append_spaced_softline
+    (code
+        (statement)? @do_nothing
+        (statement)
+        (statement)? @do_nothing
+    )
+    "}" @prepend_spaced_softline
+)
+
+; todo: array bracket softlines
+"," @append_space
 
 (assignment_modifier) @append_space
 
@@ -61,11 +80,9 @@
     (alphanumeric_binary_command_1)
 ] @prepend_space @append_space
 
-"," @append_space
-
 ; Add missing semicolons after statements
 (
-    (statement) @append_delimiter @append_hardline
+    (statement) @append_delimiter
     .
     ";"? @do_nothing
     (#delimiter! ";")
@@ -75,12 +92,12 @@
 (
     (statement)? @do_nothing
     .
-    ";"+ @delete
+    ";" @delete
 )
 
 ; Remove duplicate semicolons
 (
     ";"
     .
-    ";"+ @delete
+    ";" @delete
 )
