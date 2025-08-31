@@ -62,11 +62,13 @@
     "{" @append_spaced_softline
     (code
         (statement)? @do_nothing
-        (statement)
+        (statement) @prepend_spaced_scoped_softline
         (statement)? @do_nothing
     )
     "}" @prepend_spaced_softline
-)
+
+    (#scope_id! "code_block")
+) @prepend_begin_scope @append_end_scope
 
 ; Arrays with multiple elements are allowed to span multiple lines
 (array
