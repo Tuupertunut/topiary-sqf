@@ -22,9 +22,13 @@
 
 (macro) @prepend_hardline @append_hardline
 
-; todo: allow block comment inline
-; todo: inline comment after semicolon
-(comment) @append_hardline
+(comment
+    (line_comment)
+) @prepend_input_softline @append_hardline
+
+(comment
+    (block_comment)
+) @prepend_input_softline @append_input_softline
 
 (source_file
     (code
@@ -32,7 +36,7 @@
     )
 )
 
-; todo: maybe allow comment after opening brace
+; Use hardlines when code block has multiple statements
 (code_block
     "{" @append_hardline
     (code
@@ -42,6 +46,7 @@
     "}" @prepend_hardline
 )
 
+; Use softlines when code block has only one statement
 (code_block
     "{" @append_spaced_softline
     (code
