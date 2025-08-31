@@ -3,9 +3,15 @@
     (macro_call)
 ] @leaf
 
-"{" @append_indent_start
+[
+    "{"
+    "["
+] @append_indent_start
 
-"}" @prepend_indent_end
+[
+    "}"
+    "]"
+] @prepend_indent_end
 
 ; We would like macros to have no indent but this also forces a blank line before them, so keep it
 ; disabled. Topiary bug #1062
@@ -19,6 +25,11 @@
     (comment)
     (macro)
 ] @allow_blank_line_before
+
+(array
+    (expression) @allow_blank_line_before
+    (expression) @allow_blank_line_before
+)
 
 (macro) @prepend_hardline @append_hardline
 
@@ -57,8 +68,13 @@
     "}" @prepend_spaced_softline
 )
 
-; todo: array bracket softlines
-"," @append_space
+; Arrays with multiple elements are allowed to span multiple lines
+(array
+    "[" @append_empty_softline
+    (expression) @prepend_empty_softline
+    (expression) @prepend_spaced_softline
+    "]" @prepend_empty_softline
+)
 
 (assignment_modifier) @append_space
 
