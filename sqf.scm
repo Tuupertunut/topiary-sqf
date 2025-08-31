@@ -102,11 +102,47 @@
 ] @prepend_space @append_space
 
 ; Add missing semicolons after statements
-(
-    (statement) @append_delimiter
-    .
-    ";"* @do_nothing
-    (#delimiter! ";")
+(source_file
+    (code
+        (statement) @append_delimiter
+        .
+        ";"* @do_nothing
+        (#delimiter! ";")
+    )
+)
+
+; Add missing semicolons for multiple statement code blocks
+(code_block
+    (code
+        (statement)
+        (statement) @append_delimiter
+        .
+        ";"* @do_nothing
+        (#delimiter! ";")
+    )
+)
+
+(code_block
+    (code
+        (statement) @append_delimiter
+        .
+        ";"* @do_nothing
+        (statement)
+        (#delimiter! ";")
+    )
+)
+
+; Add missing semicolons for multiline single statement code blocks
+(code_block
+    (code
+        (statement)* @do_nothing
+        (statement) @append_delimiter
+        .
+        ";"* @do_nothing
+        (statement)* @do_nothing
+        (#delimiter! ";")
+        (#multi_line_scope_only! "code_block")
+    )
 )
 
 ; Remove extra semicolons that are not after statements
@@ -114,6 +150,14 @@
     (statement)* @do_nothing
     .
     ";" @delete
+)
+
+; Remove semicolons in single line single statement code blocks
+(code_block
+    (code
+        ";" @delete
+        (#single_line_scope_only! "code_block")
+    )
 )
 
 ; Remove duplicate semicolons
