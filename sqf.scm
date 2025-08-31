@@ -17,6 +17,8 @@
 ; disabled. Topiary bug #1062
 ;(macro) @single_line_no_indent
 
+(block_comment) @multi_line_indent_all
+
 ; (code) must be separately listed as a blank line may be at the beginning of the file between a
 ; comment/macro and the (code) node.
 [
