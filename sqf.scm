@@ -28,7 +28,6 @@
 
 (array
     (expression) @allow_blank_line_before
-    (expression) @allow_blank_line_before
 )
 
 (macro) @prepend_hardline @append_hardline
@@ -70,11 +69,10 @@
     (#scope_id! "code_block")
 ) @prepend_begin_scope @append_end_scope
 
-; Arrays with multiple elements are allowed to span multiple lines
 (array
     "[" @append_empty_softline
     (expression) @prepend_empty_softline
-    (expression) @prepend_spaced_softline
+    (expression)* @prepend_spaced_softline
     "]" @prepend_empty_softline
 )
 
