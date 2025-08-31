@@ -61,9 +61,9 @@
 (code_block
     "{" @append_spaced_softline
     (code
-        (statement)? @do_nothing
+        (statement)* @do_nothing
         (statement) @prepend_spaced_scoped_softline
-        (statement)? @do_nothing
+        (statement)* @do_nothing
     )
     "}" @prepend_spaced_softline
 
@@ -107,13 +107,13 @@
 (
     (statement) @append_delimiter
     .
-    ";"? @do_nothing
+    ";"* @do_nothing
     (#delimiter! ";")
 )
 
 ; Remove extra semicolons that are not after statements
 (
-    (statement)? @do_nothing
+    (statement)* @do_nothing
     .
     ";" @delete
 )
