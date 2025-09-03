@@ -85,7 +85,9 @@
 ; (special_unary_command) should not have a space appended
 (alphanumeric_unary_command) @append_space
 
-; This would be easier if there was a command field in (binary_expression)
+; Colon : is treated separately with no prepended space
+(special_binary_command_4) @append_space
+
 [
     (special_binary_command_9)
     (special_binary_command_8)
@@ -94,7 +96,6 @@
     (special_binary_command_6)
     (alphanumeric_binary_command_6)
     (alphanumeric_binary_command_5)
-    (special_binary_command_4)
     (alphanumeric_binary_command_4)
     (special_binary_command_3)
     (special_binary_command_2)
