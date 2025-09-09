@@ -98,11 +98,67 @@
     (alphanumeric_binary_command_5)
     (alphanumeric_binary_command_4)
     (special_binary_command_3)
-    (special_binary_command_2)
-    (alphanumeric_binary_command_2)
-    (special_binary_command_1)
-    (alphanumeric_binary_command_1)
 ] @prepend_space @append_space
+
+; && and || expressions are treated very specially. If a chain of them is multiline, every such
+; command is put on a new line and the new lines are indented. If && expressions are inside a chain
+; of || expressions they are indented twice (to make precedence clear). If the chain is wrapped in
+; parentheses, the ending parenthesis is also on a new line but not indented.
+(_
+    [
+        (special_binary_command_2)
+        (alphanumeric_binary_command_2)
+        (special_binary_command_1)
+        (alphanumeric_binary_command_1)
+    ]* @do_nothing
+    (expression
+        (binary_expression
+            [
+                (special_binary_command_2)
+                (alphanumeric_binary_command_2)
+                (special_binary_command_1)
+                (alphanumeric_binary_command_1)
+            ]
+        )
+    ) @prepend_begin_scope @append_end_scope
+    [
+        (special_binary_command_2)
+        (alphanumeric_binary_command_2)
+        (special_binary_command_1)
+        (alphanumeric_binary_command_1)
+    ]* @do_nothing
+    ")"* @do_nothing
+
+    (#scope_id! "and_or_expression")
+)
+
+(parentheses_expression
+    (expression
+        (binary_expression
+            [
+                (special_binary_command_2)
+                (alphanumeric_binary_command_2)
+                (special_binary_command_1)
+                (alphanumeric_binary_command_1)
+            ]
+        )
+    ) @prepend_begin_scope
+    ")" @prepend_empty_scoped_softline @append_end_scope
+
+    (#scope_id! "and_or_expression")
+)
+
+(binary_expression
+    [
+        (special_binary_command_2)
+        (alphanumeric_binary_command_2)
+        (special_binary_command_1)
+        (alphanumeric_binary_command_1)
+    ] @prepend_spaced_scoped_softline @append_space @prepend_indent_start
+    (expression) @append_indent_end
+
+    (#scope_id! "and_or_expression")
+)
 
 ; Add missing semicolons after statements
 (source_file
