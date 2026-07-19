@@ -4,17 +4,19 @@ Arma SQF language formatter using [Topiary](https://github.com/tweag/topiary) an
 
 ## How to use
 
-1. Install Topiary and tree-sitter
+1. Install Topiary
 
-2. Clone and build tree-sitter-sqf
+2. Ensure you have a C compiler installed so Topiary can compile tree-sitter-sqf for you
 
-3. Edit `topiary-sqf.ncl` to include the path to your `sqf.so`
+    - (You could also edit `languages.ncl` to point to an existing `sqf.so` file)
 
-4. To format `file.sqf`, run command
+3. To format `file.sqf`, run command
 
+   Linux
    ```bash
-   (export TOPIARY_CONFIG_FILE=path/to/topiary-sqf.ncl TOPIARY_LANGUAGE_DIR=path/to/topiary-sqf; topiary format -s file.sqf && topiary format file.sqf)
+   (export TOPIARY_CONFIG_FILE=path/to/languages.ncl TOPIARY_LANGUAGE_DIR=path/to/queries; topiary format -s file.sqf && topiary format file.sqf)
    ```
+   or equivalent on Windows
 
    (Yes it needs to be run two times with `-s` enabled on the first run because of a Topiary bug [#1073](https://github.com/tweag/topiary/issues/1073))
 
@@ -22,11 +24,13 @@ Arma SQF language formatter using [Topiary](https://github.com/tweag/topiary) an
 
 Run command
 
+Linux
 ```bash
-(export TOPIARY_CONFIG_FILE=./topiary-sqf.ncl TOPIARY_LANGUAGE_DIR=.; topiary format -l sqf -s < testfile.sqf | topiary format -l sqf) | diff --color -s testfile-formatted.sqf -
+(export TOPIARY_CONFIG_FILE=./languages.ncl TOPIARY_LANGUAGE_DIR=./queries; topiary format -l sqf -s < tests/input.sqf | topiary format -l sqf) | diff --color -s tests/expected.sqf -
 ```
+or equivalent on Windows
 
-This formats `testfile.sqf` and compares the output to `testfile-formatted.sqf`. If formatting differs, a diff will be printed.
+This formats `tests/input.sqf` and compares the output to `tests/expected.sqf`. If formatting differs, a diff will be printed.
 
 ## Features
 
