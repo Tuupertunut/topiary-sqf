@@ -2,6 +2,8 @@
 
 Arma SQF language formatter using [Topiary](https://github.com/tweag/topiary) and [tree-sitter-sqf](https://github.com/Tuupertunut/tree-sitter-sqf). Topiary is a formatter tool based on [tree-sitter](https://github.com/tree-sitter/tree-sitter) queries. Tree-sitter-sqf provides a tree-sitter grammar for SQF and this repository contains the formatting queries and configuration Topiary uses.
 
+This formatter has been used to completely reformat the [Overthrow](https://github.com/rekterakathom/Overthrow) mod, see commit [005b8ad](https://github.com/rekterakathom/Overthrow/pull/133/changes/005b8ade2120c0785e6a68f58cffe7e68f429f48).
+
 ## How to use
 
 1. Install Topiary
@@ -12,7 +14,7 @@ Arma SQF language formatter using [Topiary](https://github.com/tweag/topiary) an
 
 3. To format `file.sqf`, run command
 
-   Linux
+   Linux bash
    ```bash
    (export TOPIARY_CONFIG_FILE=path/to/languages.ncl TOPIARY_LANGUAGE_DIR=path/to/queries; topiary format -s file.sqf && topiary format file.sqf)
    ```
@@ -24,7 +26,7 @@ Arma SQF language formatter using [Topiary](https://github.com/tweag/topiary) an
 
 Run command
 
-Linux
+Linux bash
 ```bash
 (export TOPIARY_CONFIG_FILE=./languages.ncl TOPIARY_LANGUAGE_DIR=./queries; topiary format -l sqf -s < tests/input.sqf | topiary format -l sqf) | diff --color -s tests/expected.sqf -
 ```
@@ -80,7 +82,7 @@ Style choices:
 
 - Macros and comments are not otherwise formatted but they are indented along with the rest of the code (for macros indentation is not intentional).
 
-To see more examples of formatting and edge cases check the testfiles.
+To see more examples of formatting and edge cases check the test files.
 
 ## Known issues
 
